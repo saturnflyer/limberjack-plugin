@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "limberjack": {
+      "type": "http",
+      "url": "https://getlimberjack.com/mcp"
+    }
+  }
+}

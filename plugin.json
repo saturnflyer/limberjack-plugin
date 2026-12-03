@@ -1,0 +1,93 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "limberjack",
+  "version": "1.0.0",
+  "description": "Connect ChatGPT to your gym's Limberjack account: read your programming, price workouts, check fatigue and balance, and draft workouts for your approval.",
+  "author": {
+    "name": "Saturn Flyer LLC",
+    "email": "support@getlimberjack.com",
+    "url": "https://getlimberjack.com"
+  },
+  "homepage": "https://getlimberjack.com",
+  "repository": "https://github.com/saturnflyer/limberjack-plugin",
+  "license": "MIT",
+  "keywords": ["fitness", "gym", "workout programming", "crossfit", "coaching"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Limberjack",
+        "shortDescription": "Program your gym's workouts",
+        "longDescription": "Limberjack is workout programming software for gym owners and coaches. Connect it to read your gym's workouts, cycles, plans and calendar, price the intensity and time of any workout, check muscle fatigue and balance across a week, and draft workouts or a whole week for your approval. Drafts wait in Limberjack until you approve them. Requires a Limberjack account with an active subscription.",
+        "developerName": "Saturn Flyer LLC",
+        "category": "Productivity",
+        "websiteURL": "https://getlimberjack.com",
+        "supportURL": "https://getlimberjack.com/support",
+        "privacyPolicyURL": "https://getlimberjack.com/privacy",
+        "termsOfServiceURL": "https://getlimberjack.com/terms",
+        "defaultPrompt": [
+          "What does next week look like at my gym, and where is fatigue highest?",
+          "Price this workout: For Time, 21-15-9, Thrusters 95 lb, Pull Ups",
+          "Draft Thursday's workout to fit the plan for that day"
+        ],
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png"
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "demo_recording_url": "",
+        "commerce": false,
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List the gym's workouts",
+              "prompt": "Show me the workouts in my Limberjack gym.",
+              "tools_triggered": "list_workouts",
+              "expected_behavior": "Returns the gym's workouts with their names and formats. Nothing is changed."
+            },
+            {
+              "description": "Price a workout from text without saving it",
+              "prompt": "Use Limberjack to price this workout: For Time, 21-15-9, Thrusters 95 lb, Pull Ups.",
+              "tools_triggered": "calculate_intensity",
+              "expected_behavior": "Returns an intensity score and an estimated time for the workout. Nothing is saved."
+            },
+            {
+              "description": "Read muscle fatigue for the coming days",
+              "prompt": "Which muscle groups are most fatigued at my gym this week, according to Limberjack?",
+              "tools_triggered": "get_muscle_fatigue",
+              "expected_behavior": "Returns fatigue by muscle group for the requested days, with the levels Limberjack assigns."
+            },
+            {
+              "description": "Draft a workout for a future day",
+              "prompt": "Draft a 12 minute AMRAP of 10 Burpees and 15 Air Squats in Limberjack for next Thursday.",
+              "tools_triggered": "get_workout_syntax, create_draft_workout",
+              "expected_behavior": "Asks for confirmation, then creates a draft for that date and returns its parsed lines and intensity preview. The draft waits for approval in Limberjack and is not published."
+            },
+            {
+              "description": "Preview a schedule change without saving",
+              "prompt": "In Limberjack, preview what happens to fatigue if I move Wednesday's workout to Friday. Do not change anything.",
+              "tools_triggered": "get_weekly_plan, dry_run_schedule",
+              "expected_behavior": "Returns the previewed week with fatigue and any collisions. No session is moved."
+            }
+          ],
+          "negative": [
+            {
+              "description": "General fitness question that needs no gym data",
+              "prompt": "What is a good warm-up before a 5k run?"
+            },
+            {
+              "description": "A different product",
+              "prompt": "Add tomorrow's 6am class to my Google Calendar."
+            },
+            {
+              "description": "Personal nutrition advice",
+              "prompt": "How many grams of protein should I eat each day?"
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "First release."
+      }
+    }
+  }
+}

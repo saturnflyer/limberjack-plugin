@@ -1,0 +1,20 @@
+{
+  "name": "limberjack",
+  "displayName": "Limberjack",
+  "version": "1.0.0",
+  "description": "Connect Claude to your gym's Limberjack account: read your programming, price workouts, check fatigue and balance, and draft workouts for your approval.",
+  "author": {
+    "name": "Saturn Flyer LLC",
+    "email": "support@getlimberjack.com",
+    "url": "https://getlimberjack.com"
+  },
+  "homepage": "https://getlimberjack.com/guides/connect-claude-or-chatgpt",
+  "repository": "https://github.com/saturnflyer/limberjack-plugin",
+  "license": "MIT",
+  "keywords": ["fitness", "gym", "workout-programming", "crossfit", "coaching"],
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://getlimberjack.com/guides/connect-claude-or-chatgpt",
+  "supportUrl": "https://getlimberjack.com/support",
+  "privacyPolicyUrl": "https://getlimberjack.com/privacy",
+  "termsOfServiceUrl": "https://getlimberjack.com/terms"
+}

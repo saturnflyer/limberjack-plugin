@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Build the ZIP uploaded at platform.openai.com/plugins: only the files
+# ChatGPT reads, with plugin.json at the ZIP root.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+mkdir -p dist
+rm -f dist/limberjack-chatgpt.zip
+zip -qr dist/limberjack-chatgpt.zip plugin.json mcp.json skills assets -x '*.DS_Store'
+unzip -l dist/limberjack-chatgpt.zip

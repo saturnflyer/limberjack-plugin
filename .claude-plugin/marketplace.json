@@ -1,0 +1,17 @@
+{
+  "name": "limberjack",
+  "description": "Limberjack's plugin: connect your assistant to your gym's workout programming.",
+  "owner": {
+    "name": "Saturn Flyer LLC",
+    "email": "support@getlimberjack.com",
+    "url": "https://getlimberjack.com"
+  },
+  "plugins": [
+    {
+      "name": "limberjack",
+      "source": "./",
+      "description": "Connect Claude to your gym's Limberjack account: read your programming, price workouts, check fatigue and balance, and draft workouts for your approval.",
+      "category": "productivity"
+    }
+  ]
+}
