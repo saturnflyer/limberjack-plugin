@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "limberjack",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Connect ChatGPT to your gym's Limberjack account: read your programming, price workouts, check fatigue and balance, and draft workouts for your approval.",
   "author": {
     "name": "Saturn Flyer LLC",

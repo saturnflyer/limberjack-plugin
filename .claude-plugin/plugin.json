@@ -1,7 +1,7 @@
 {
   "name": "limberjack",
   "displayName": "Limberjack",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Connect Claude to your gym's Limberjack account: read your programming, price workouts, check fatigue and balance, and draft workouts for your approval.",
   "author": {
     "name": "Saturn Flyer LLC",
